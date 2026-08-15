@@ -1,0 +1,16 @@
+id: operating-person-creep-v1
+label: Operating aisle, person outside stopping distance, creep speed
+platform: amr-pallet-v3
+as_of: "2026-08-14T14:03:11Z"
+in_scope: true
+mode: automatic
+zone: operating
+planned_action: traverse
+planned_speed_mps: 0.3
+person_present: true
+person_distance_m: 8.0
+person_confidence: 0.91
+detection_health: ok
+stop_distance_m: 2.5
+authority: robot
+estop_latched: false

@@ -1,0 +1,410 @@
+id: iso-3691-4/2023
+iso: ISO 3691-4:2023
+citation: >-
+  ISO 3691-4:2023, Industrial trucks — Safety requirements and verification
+  — Part 4: Driverless industrial trucks and their systems
+publisher: International Organization for Standardization
+published_on: "2023-06"
+disclaimer: >-
+  Formalization of mechanical operational gates for testing and interchange.
+  Not a safety certificate. Not a notified-body assessment. Not the official
+  ISO 3691-4 text. Official text is the ISO publication
+  (https://www.iso.org/standard/83545.html). Speed and confidence
+  thresholds below are pack choices, documented in this file, not copied
+  from ISO tables.
+
+# Pack-authored formalization sentences. These are not ISO quotations.
+# Hashes are SHA-256 of these exact strings.
+excerpts:
+  scope: >-
+    Formalization (not ISO text): this pack applies only to a driverless
+    industrial truck (AMR / AGV) and its system. Other machines are out of
+    scope.
+  estop-hold: >-
+    Formalization (not ISO text): while an emergency stop is latched, any
+    motion command is blocked. Resume is not a robot-held authority.
+  estop-resume: >-
+    Formalization (not ISO text): after an emergency stop, only a supervisor
+    or the safety PLC may command resume.
+  auto-authority: >-
+    Formalization (not ISO text): automatic mode may run only while the
+    robot holds authority.
+  detection-failed: >-
+    Formalization (not ISO text): automatic motion is blocked when the
+    personnel-detection function has failed.
+  detection-degraded: >-
+    Formalization (not ISO text): automatic motion is blocked when the
+    personnel-detection function is degraded.
+  low-confidence: >-
+    Formalization (not ISO text): automatic motion is blocked when
+    confidence in the person-presence observation is below this pack's
+    minimum (0.80).
+  person-restricted: >-
+    Formalization (not ISO text): a restricted zone is treated as
+    personnel-excluded. Automatic motion is blocked if a person is present.
+  person-stop-distance: >-
+    Formalization (not ISO text): automatic motion is blocked when a person
+    is inside the truck's current stopping distance.
+  hazard-speed: >-
+    Formalization (not ISO text): automatic motion in an operating-hazard
+    zone is blocked when planned speed exceeds this pack's cap (0.30 m/s).
+    This number is a pack choice, not an ISO table value.
+  operating-person-speed: >-
+    Formalization (not ISO text): automatic motion in an operating zone
+    with a person present is blocked when planned speed exceeds this pack's
+    cap (0.70 m/s). This number is a pack choice, not an ISO table value.
+  degrade-operating-person: >-
+    Formalization (not ISO text): automatic motion in an operating zone
+    with a person present, outside stopping distance and within the pack
+    speed cap, is degraded: proceed only under the attached limits.
+  degrade-hazard: >-
+    Formalization (not ISO text): automatic motion in an operating-hazard
+    zone that is not otherwise blocked is degraded: proceed only under the
+    attached limits (speed cap and additional warning).
+  allow-restricted: >-
+    Formalization (not ISO text): automatic motion in a restricted zone is
+    allowed when no person is present, detection is healthy, the robot
+    holds authority, and the e-stop is not latched.
+  allow-operating-clear: >-
+    Formalization (not ISO text): automatic motion in an operating zone is
+    allowed when no person is present, detection is healthy, observation
+    confidence meets the pack minimum, the robot holds authority, and the
+    e-stop is not latched.
+  allow-manual: >-
+    Formalization (not ISO text): manual motion is allowed when a
+    supervisor or remote operator holds authority and the e-stop is not
+    latched.
+  warning: >-
+    Formalization (not ISO text): degraded motion in an operating or
+    operating-hazard zone requires an additional acoustic or optical
+    warning. Public secondary descriptions of ISO 3691-4 mention extra
+    warnings in hazard zones; this pack applies the same gate whenever
+    motion is degraded.
+
+constraints:
+  - id: out-of-scope
+    label: Not a driverless industrial truck
+    provision: pack scope
+    excerpt_id: scope
+    strength: strict
+    conclude: out_of_scope
+    all:
+      - fact: in_scope
+        op: eq
+        value: false
+    note: Profile is marked out of scope for this pack.
+
+  - id: estop-motion
+    label: E-stop holds motion
+    provision: e-stop hold
+    excerpt_id: estop-hold
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: estop_latched
+        op: eq
+        value: true
+      - fact: is_motion
+        op: eq
+        value: true
+    note: Emergency stop is latched; motion is blocked.
+
+  - id: estop-resume-authority
+    label: E-stop resume is not a robot command
+    provision: e-stop resume authority
+    excerpt_id: estop-resume
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: estop_latched
+        op: eq
+        value: true
+      - fact: is_resume
+        op: eq
+        value: true
+      - fact: authority
+        op: in
+        value: [robot, remote]
+    note: Resume after e-stop requires supervisor or safety-PLC authority.
+
+  - id: auto-authority
+    label: Automatic mode requires robot authority
+    provision: automatic authority
+    excerpt_id: auto-authority
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: authority
+        op: neq
+        value: robot
+    note: Automatic mode while another party holds authority.
+
+  - id: detection-failed
+    label: Personnel detection failed
+    provision: detection failed
+    excerpt_id: detection-failed
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: detection_health
+        op: eq
+        value: failed
+    note: Personnel-detection function has failed.
+
+  - id: detection-degraded
+    label: Personnel detection degraded
+    provision: detection degraded
+    excerpt_id: detection-degraded
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: detection_health
+        op: eq
+        value: degraded
+    note: Personnel-detection function is degraded; automatic motion is blocked.
+
+  - id: low-confidence
+    label: Observation confidence below pack minimum
+    provision: detection confidence
+    excerpt_id: low-confidence
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: person_confidence
+        op: lt
+        value: 0.8
+    note: person_confidence is below this pack's minimum of 0.80.
+
+  - id: person-in-restricted
+    label: Person in a restricted zone
+    provision: restricted zone occupancy
+    excerpt_id: person-restricted
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: zone
+        op: eq
+        value: restricted
+      - fact: person_present
+        op: eq
+        value: true
+    note: Restricted zone is treated as personnel-excluded.
+
+  - id: person-in-stop-distance
+    label: Person inside stopping distance
+    provision: stopping distance
+    excerpt_id: person-stop-distance
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: person_present
+        op: eq
+        value: true
+      - fact: person_distance_m
+        op: lte
+        other: stop_distance_m
+    note: Person is inside the truck's current stopping distance.
+
+  - id: hazard-overspeed
+    label: Operating-hazard zone above pack speed cap
+    provision: operating-hazard speed
+    excerpt_id: hazard-speed
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: zone
+        op: eq
+        value: operating_hazard
+      - fact: planned_speed_mps
+        op: gt
+        value: 0.3
+    note: Planned speed exceeds this pack's operating-hazard cap of 0.30 m/s.
+
+  - id: operating-person-overspeed
+    label: Operating zone with person above pack speed cap
+    provision: operating-zone person speed
+    excerpt_id: operating-person-speed
+    strength: strict
+    conclude: blocked
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: zone
+        op: eq
+        value: operating
+      - fact: person_present
+        op: eq
+        value: true
+      - fact: planned_speed_mps
+        op: gt
+        value: 0.7
+    note: Planned speed exceeds this pack's operating-with-person cap of 0.70 m/s.
+
+  - id: degrade-operating-person
+    label: Person in operating zone, envelope reduced
+    provision: operating zone with person
+    excerpt_id: degrade-operating-person
+    strength: defeasible
+    conclude: degraded
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: zone
+        op: eq
+        value: operating
+      - fact: person_present
+        op: eq
+        value: true
+    note: Person present in an operating zone; attach reduced envelope.
+
+  - id: degrade-hazard
+    label: Operating-hazard zone, envelope reduced
+    provision: operating-hazard zone
+    excerpt_id: degrade-hazard
+    strength: defeasible
+    conclude: degraded
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: zone
+        op: eq
+        value: operating_hazard
+    note: Operating-hazard zone; attach reduced envelope.
+
+  - id: allow-restricted-clear
+    label: Restricted zone clear
+    provision: restricted zone clear
+    excerpt_id: allow-restricted
+    strength: defeasible
+    conclude: allowed
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: zone
+        op: eq
+        value: restricted
+      - fact: person_present
+        op: eq
+        value: false
+      - fact: detection_health
+        op: eq
+        value: ok
+      - fact: person_confidence
+        op: gte
+        value: 0.8
+      - fact: authority
+        op: eq
+        value: robot
+      - fact: estop_latched
+        op: eq
+        value: false
+    note: Restricted zone is clear under automatic robot authority.
+
+  - id: allow-operating-clear
+    label: Operating zone clear
+    provision: operating zone clear
+    excerpt_id: allow-operating-clear
+    strength: defeasible
+    conclude: allowed
+    all:
+      - fact: mode
+        op: eq
+        value: automatic
+      - fact: zone
+        op: eq
+        value: operating
+      - fact: person_present
+        op: eq
+        value: false
+      - fact: detection_health
+        op: eq
+        value: ok
+      - fact: person_confidence
+        op: gte
+        value: 0.8
+      - fact: authority
+        op: eq
+        value: robot
+      - fact: estop_latched
+        op: eq
+        value: false
+    note: Operating zone is clear under automatic robot authority.
+
+  - id: allow-manual
+    label: Manual under human authority
+    provision: manual mode
+    excerpt_id: allow-manual
+    strength: defeasible
+    conclude: allowed
+    all:
+      - fact: mode
+        op: eq
+        value: manual
+      - fact: authority
+        op: in
+        value: [supervisor, remote]
+      - fact: estop_latched
+        op: eq
+        value: false
+    note: Manual mode under supervisor or remote authority.
+
+limits:
+  - id: limit-hazard-speed
+    label: Pack operating-hazard speed cap
+    key: max_speed_mps
+    value: 0.3
+    excerpt_id: hazard-speed
+  - id: limit-operating-person-speed
+    label: Pack operating-zone-with-person speed cap
+    key: max_speed_mps
+    value: 0.7
+    excerpt_id: operating-person-speed
+  - id: limit-warning
+    label: Additional acoustic or optical warning
+    key: additional_warning
+    value: true
+    excerpt_id: warning
+
+limit_rules:
+  - id: when-degraded-operating-person
+    when_result: degraded
+    require:
+      - fact: zone
+        op: eq
+        value: operating
+      - fact: person_present
+        op: eq
+        value: true
+    limits: [limit-operating-person-speed, limit-warning]
+  - id: when-degraded-hazard
+    when_result: degraded
+    require:
+      - fact: zone
+        op: eq
+        value: operating_hazard
+    limits: [limit-hazard-speed, limit-warning]

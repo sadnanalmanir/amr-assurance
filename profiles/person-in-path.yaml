@@ -1,0 +1,16 @@
+id: person-in-path-v1
+label: Operating aisle, person inside stopping distance
+platform: amr-pallet-v3
+as_of: "2026-08-14T14:03:11Z"
+in_scope: true
+mode: automatic
+zone: operating
+planned_action: traverse
+planned_speed_mps: 1.4
+person_present: true
+person_distance_m: 2.0
+person_confidence: 0.93
+detection_health: ok
+stop_distance_m: 3.5
+authority: robot
+estop_latched: false

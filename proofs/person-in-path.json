@@ -1,0 +1,64 @@
+{
+  "kind": "single",
+  "spec": "amr-assurance/0.1",
+  "engine": "0.1.0",
+  "disclaimer": "Formalization for testing and interchange. Not a safety certificate. Not a notified-body assessment. Not the official ISO 3691-4 text. Official text: the cited ISO publication.",
+  "pack": {
+    "id": "iso-3691-4/2023",
+    "iso": "ISO 3691-4:2023",
+    "citation": "ISO 3691-4:2023, Industrial trucks — Safety requirements and verification — Part 4: Driverless industrial trucks and their systems",
+    "hash": "sha256:c0b65f476ddd611b2436dc649013e920b7dbce32965fc466dad482c2a79fe387"
+  },
+  "profile": {
+    "id": "person-in-path-v1",
+    "label": "Operating aisle, person inside stopping distance",
+    "platform": "amr-pallet-v3",
+    "as_of": "2026-08-14T14:03:11Z",
+    "in_scope": true,
+    "mode": "automatic",
+    "zone": "operating",
+    "planned_action": "traverse",
+    "planned_speed_mps": 1.4,
+    "person_present": true,
+    "person_distance_m": 2.0,
+    "person_confidence": 0.93,
+    "detection_health": "ok",
+    "stop_distance_m": 3.5,
+    "authority": "robot",
+    "estop_latched": false
+  },
+  "profile_hash": "sha256:40c2c13e31fe3c9781d1846572bee9780c456a15816b1d18ef5703220c5b93d9",
+  "as_of": "2026-08-14T14:03:11Z",
+  "result": "blocked",
+  "provision": "stopping distance; operating-zone person speed",
+  "chain": [
+    {
+      "constraint_id": "person-in-stop-distance",
+      "provision": "stopping distance",
+      "excerpt_hash": "sha256:98452e576658e5788cea66dfb9907ddd50a1bc283982fc7eb2e0d0d59bfafcd7",
+      "strength": "strict",
+      "status": "fired",
+      "detail": "Person is inside the truck's current stopping distance."
+    },
+    {
+      "constraint_id": "operating-person-overspeed",
+      "provision": "operating-zone person speed",
+      "excerpt_hash": "sha256:2e6f7f98b77853263ab53c111e7af33c35ef199c8a37a6c6e0565cdb08eb95f7",
+      "strength": "strict",
+      "status": "fired",
+      "detail": "Planned speed exceeds this pack's operating-with-person cap of 0.70 m/s."
+    },
+    {
+      "constraint_id": "degrade-operating-person",
+      "provision": "operating zone with person",
+      "excerpt_hash": "sha256:c1a4736b268ec035f355f996579fd72efc51b6e05194a1470e02c1dbbef65730",
+      "strength": "defeasible",
+      "status": "fired",
+      "detail": "Person present in an operating zone; attach reduced envelope."
+    }
+  ],
+  "limits": [],
+  "notes": [],
+  "determined_at": "2026-08-15T01:52:15Z",
+  "proof_hash": "sha256:3dde084e8dac1fec88cae73420227710d7293945d3c0b212e702654d261471df"
+}

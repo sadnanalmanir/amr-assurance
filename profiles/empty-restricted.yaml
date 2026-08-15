@@ -1,0 +1,16 @@
+id: empty-restricted-v1
+label: Restricted aisle, empty, automatic
+platform: amr-pallet-v3
+as_of: "2026-08-14T14:03:11Z"
+in_scope: true
+mode: automatic
+zone: restricted
+planned_action: enter_zone
+planned_speed_mps: 1.4
+person_present: false
+person_distance_m: null
+person_confidence: 0.96
+detection_health: ok
+stop_distance_m: 3.0
+authority: robot
+estop_latched: false

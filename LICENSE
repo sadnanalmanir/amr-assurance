@@ -1,0 +1,36 @@
+Creative Commons Attribution 4.0 International
+
+The encodings, software, documentation, and examples in this repository
+(the "Licensed Material") are licensed under the Creative Commons
+Attribution 4.0 International Public License.
+
+ISO 3691-4 and other ISO publications are not included in this
+repository and are not relicensed by this project. Official text remains
+the publication of the International Organization for Standardization.
+Use the ISO identifier on each pack for the official source.
+
+You are free to:
+
+  Share — copy and redistribute the Licensed Material in any medium or format
+  Adapt — remix, transform, and build upon the Licensed Material
+  for any purpose, even commercially.
+
+Under the following terms:
+
+  Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made.
+
+  No additional restrictions — You may not apply legal terms or
+  technological measures that legally restrict others from doing
+  anything the license permits.
+
+Notices:
+
+  This project is a formalization for testing and interchange. It is
+  not a safety certificate, not a notified-body assessment, and not
+  the official ISO 3691-4 text.
+
+  The full license text is at:
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+SPDX-License-Identifier: CC-BY-4.0

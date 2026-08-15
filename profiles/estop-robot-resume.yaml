@@ -1,0 +1,16 @@
+id: estop-robot-resume-v1
+label: E-stop latched, robot commands resume
+platform: amr-pallet-v3
+as_of: "2026-08-14T14:03:11Z"
+in_scope: true
+mode: automatic
+zone: restricted
+planned_action: resume
+planned_speed_mps: 0.0
+person_present: false
+person_distance_m: null
+person_confidence: 0.95
+detection_health: ok
+stop_distance_m: 0.0
+authority: robot
+estop_latched: true

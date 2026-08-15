@@ -1,0 +1,48 @@
+{
+  "kind": "single",
+  "spec": "amr-assurance/0.1",
+  "engine": "0.1.0",
+  "disclaimer": "Formalization for testing and interchange. Not a safety certificate. Not a notified-body assessment. Not the official ISO 3691-4 text. Official text: the cited ISO publication.",
+  "pack": {
+    "id": "iso-3691-4/2023",
+    "iso": "ISO 3691-4:2023",
+    "citation": "ISO 3691-4:2023, Industrial trucks — Safety requirements and verification — Part 4: Driverless industrial trucks and their systems",
+    "hash": "sha256:c0b65f476ddd611b2436dc649013e920b7dbce32965fc466dad482c2a79fe387"
+  },
+  "profile": {
+    "id": "empty-restricted-v1",
+    "label": "Restricted aisle, empty, automatic",
+    "platform": "amr-pallet-v3",
+    "as_of": "2026-08-14T14:03:11Z",
+    "in_scope": true,
+    "mode": "automatic",
+    "zone": "restricted",
+    "planned_action": "enter_zone",
+    "planned_speed_mps": 1.4,
+    "person_present": false,
+    "person_distance_m": null,
+    "person_confidence": 0.96,
+    "detection_health": "ok",
+    "stop_distance_m": 3.0,
+    "authority": "robot",
+    "estop_latched": false
+  },
+  "profile_hash": "sha256:04878bfc6eb7b1f51ba2746234e1f9488e5d1e9e20784ced75616d06a7f20266",
+  "as_of": "2026-08-14T14:03:11Z",
+  "result": "allowed",
+  "provision": "restricted zone clear",
+  "chain": [
+    {
+      "constraint_id": "allow-restricted-clear",
+      "provision": "restricted zone clear",
+      "excerpt_hash": "sha256:01393b7bbdfdcfa3995d52ad95b6cf89409a5930de0106b5ff6b4f317bcf46f6",
+      "strength": "defeasible",
+      "status": "fired",
+      "detail": "Restricted zone is clear under automatic robot authority."
+    }
+  ],
+  "limits": [],
+  "notes": [],
+  "determined_at": "2026-08-15T01:52:15Z",
+  "proof_hash": "sha256:a750abf05dcf34c23593014d8282ab3a0a5d43214ed5fb7f1de2da564b25a581"
+}

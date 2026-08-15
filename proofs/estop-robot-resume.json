@@ -1,0 +1,58 @@
+{
+  "kind": "single",
+  "spec": "amr-assurance/0.1",
+  "engine": "0.1.0",
+  "disclaimer": "Formalization for testing and interchange. Not a safety certificate. Not a notified-body assessment. Not the official ISO 3691-4 text. Official text: the cited ISO publication.",
+  "pack": {
+    "id": "iso-3691-4/2023",
+    "iso": "ISO 3691-4:2023",
+    "citation": "ISO 3691-4:2023, Industrial trucks — Safety requirements and verification — Part 4: Driverless industrial trucks and their systems",
+    "hash": "sha256:c0b65f476ddd611b2436dc649013e920b7dbce32965fc466dad482c2a79fe387"
+  },
+  "profile": {
+    "id": "estop-robot-resume-v1",
+    "label": "E-stop latched, robot commands resume",
+    "platform": "amr-pallet-v3",
+    "as_of": "2026-08-14T14:03:11Z",
+    "in_scope": true,
+    "mode": "automatic",
+    "zone": "restricted",
+    "planned_action": "resume",
+    "planned_speed_mps": 0.0,
+    "person_present": false,
+    "person_distance_m": null,
+    "person_confidence": 0.95,
+    "detection_health": "ok",
+    "stop_distance_m": 0.0,
+    "authority": "robot",
+    "estop_latched": true
+  },
+  "profile_hash": "sha256:b17fe572c42384a8de58a4984557c409f48b8b7d3709f1a6046ddf4c07a4bbc0",
+  "as_of": "2026-08-14T14:03:11Z",
+  "result": "blocked",
+  "provision": "e-stop hold; e-stop resume authority",
+  "chain": [
+    {
+      "constraint_id": "estop-motion",
+      "provision": "e-stop hold",
+      "excerpt_hash": "sha256:45d554fb96a75a5af62eac0ac0a80fb647bf12e063b94c7cd367343409360184",
+      "strength": "strict",
+      "status": "fired",
+      "detail": "Emergency stop is latched; motion is blocked."
+    },
+    {
+      "constraint_id": "estop-resume-authority",
+      "provision": "e-stop resume authority",
+      "excerpt_hash": "sha256:2e5d2ccb6a6decc0c230b5996c274f53613cc5ceccea829ac3c65bef0df948d0",
+      "strength": "strict",
+      "status": "fired",
+      "detail": "Resume after e-stop requires supervisor or safety-PLC authority."
+    }
+  ],
+  "limits": [],
+  "notes": [
+    "Resume requires supervisor or safety-PLC authority after an e-stop."
+  ],
+  "determined_at": "2026-08-15T01:52:16Z",
+  "proof_hash": "sha256:b5ed8e4024d25e112c95cb48a52850e2fb0fe779a9e7a80d4f7d412dd95bddd4"
+}

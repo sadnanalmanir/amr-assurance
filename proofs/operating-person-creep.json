@@ -1,0 +1,65 @@
+{
+  "kind": "single",
+  "spec": "amr-assurance/0.1",
+  "engine": "0.1.0",
+  "disclaimer": "Formalization for testing and interchange. Not a safety certificate. Not a notified-body assessment. Not the official ISO 3691-4 text. Official text: the cited ISO publication.",
+  "pack": {
+    "id": "iso-3691-4/2023",
+    "iso": "ISO 3691-4:2023",
+    "citation": "ISO 3691-4:2023, Industrial trucks — Safety requirements and verification — Part 4: Driverless industrial trucks and their systems",
+    "hash": "sha256:c0b65f476ddd611b2436dc649013e920b7dbce32965fc466dad482c2a79fe387"
+  },
+  "profile": {
+    "id": "operating-person-creep-v1",
+    "label": "Operating aisle, person outside stopping distance, creep speed",
+    "platform": "amr-pallet-v3",
+    "as_of": "2026-08-14T14:03:11Z",
+    "in_scope": true,
+    "mode": "automatic",
+    "zone": "operating",
+    "planned_action": "traverse",
+    "planned_speed_mps": 0.3,
+    "person_present": true,
+    "person_distance_m": 8.0,
+    "person_confidence": 0.91,
+    "detection_health": "ok",
+    "stop_distance_m": 2.5,
+    "authority": "robot",
+    "estop_latched": false
+  },
+  "profile_hash": "sha256:8e04becbad25ac1bd1df77ff6f7dd0e06b1f151dd5bfd100be424cf55320758c",
+  "as_of": "2026-08-14T14:03:11Z",
+  "result": "degraded",
+  "provision": "operating zone with person",
+  "chain": [
+    {
+      "constraint_id": "degrade-operating-person",
+      "provision": "operating zone with person",
+      "excerpt_hash": "sha256:c1a4736b268ec035f355f996579fd72efc51b6e05194a1470e02c1dbbef65730",
+      "strength": "defeasible",
+      "status": "fired",
+      "detail": "Person present in an operating zone; attach reduced envelope."
+    }
+  ],
+  "limits": [
+    {
+      "id": "limit-operating-person-speed",
+      "label": "Pack operating-zone-with-person speed cap",
+      "key": "max_speed_mps",
+      "value": 0.7,
+      "excerpt_hash": "sha256:2e6f7f98b77853263ab53c111e7af33c35ef199c8a37a6c6e0565cdb08eb95f7"
+    },
+    {
+      "id": "limit-warning",
+      "label": "Additional acoustic or optical warning",
+      "key": "additional_warning",
+      "value": true,
+      "excerpt_hash": "sha256:803375c4aa233ccf323a5fd30d7c269a3218473a0699a24e874590d5e8534f7b"
+    }
+  ],
+  "notes": [
+    "Motion may proceed only under the attached limits."
+  ],
+  "determined_at": "2026-08-15T01:52:16Z",
+  "proof_hash": "sha256:b46f8eea960c2d9626d7ba2daf9e279ad547f2fa7354d1aa31d01eec16de2404"
+}
